@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+  font-family: "Courier New", ui-monospace, monospace;
+  background: #130b08;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, #3a1c12 0%, #160d09 48%, #070403 100%);
+}
+
+.game-shell {
+  width: min(100vw, calc(100vh * 8 / 5));
+  aspect-ratio: 8 / 5;
+  transition: width 180ms ease, aspect-ratio 180ms ease;
+  overflow: hidden;
+  background: #130b08;
+  box-shadow: 0 0 80px rgb(0 0 0 / 75%);
+}
+
+.game-shell[data-screen="game"] {
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #07111d;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+#gameCanvas:focus-visible {
+  outline: 3px solid #f2ca72;
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-shell {
+    transition: none;
+  }
+}

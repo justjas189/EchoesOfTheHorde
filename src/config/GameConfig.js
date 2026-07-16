@@ -1,0 +1,206 @@
+export const GameConfig = Object.freeze({
+  internalResolution: Object.freeze({
+    width: 1920,
+    height: 1080,
+  }),
+
+  spriteSourceSize: Object.freeze({
+    width: 182,
+    height: 182,
+  }),
+
+  menu: Object.freeze({
+    resolution: Object.freeze({ width: 1920, height: 1200 }),
+    backgroundImage: "./assets/MainMenu_Title.png",
+    pixelScale: 2,
+    options: Object.freeze([
+      Object.freeze({ id: "start-new-game", label: "START NEW GAME" }),
+      Object.freeze({ id: "load-game", label: "LOAD GAME" }),
+      Object.freeze({ id: "options", label: "OPTIONS" }),
+      Object.freeze({ id: "quit", label: "QUIT" }),
+    ]),
+    colors: Object.freeze({
+      text: "#cda75c",
+      selectedText: "#ffe08a",
+      outline: "#1b0d08",
+      innerOutline: "#5a2d16",
+      glow: "#ffb833",
+    }),
+  }),
+
+  experience: Object.freeze({
+    gemPoolSize: 128,
+    pickupRadius: 72,
+    magnetRadius: 280,
+    magnetAcceleration: 2600,
+    magnetMinimumSpeed: 260,
+    magnetMaximumSpeed: 1050,
+    idleDamping: 12,
+    baseLevelXP: 5,
+    levelGrowth: 4,
+    levelExponent: 1.25,
+    drops: Object.freeze([
+      Object.freeze({ value: 1, chance: 0.88, color: "#49bfff", size: 26 }),
+      Object.freeze({ value: 5, chance: 0.1, color: "#69e68b", size: 32 }),
+      Object.freeze({ value: 10, chance: 0.02, color: "#ff6f68", size: 38 }),
+    ]),
+  }),
+
+  levelUpUI: Object.freeze({
+    cardWidth: 500,
+    cardHeight: 410,
+    cardGap: 36,
+    cardTop: 310,
+  }),
+
+  timing: Object.freeze({
+    maximumDeltaTime: 0.05,
+    fpsSmoothing: 0.1,
+  }),
+
+  player: Object.freeze({
+    speed: 420,
+    acceleration: 2400,
+    deceleration: 3000,
+    radius: 46,
+    maxHealth: 100,
+    invincibilityDuration: 0.65,
+    hitFlashDuration: 0.18,
+    hitPulseDuration: 0.16,
+    idleFramesPerSecond: 6,
+    runFramesPerSecond: 10,
+    animationFrameCount: 8,
+  }),
+
+  enemies: Object.freeze({
+    slime: Object.freeze({
+      speed: 105,
+      maxHealth: 2,
+      radius: 52,
+      contactDamage: 14,
+      knockbackResistance: 0.62,
+      visual: Object.freeze({
+        bobFrequency: 4,
+        bobAmount: 4,
+        wobbleFrequency: 3,
+        wobbleAmount: 0.035,
+        shadowWidth: 60,
+        healthBarColor: "#6fdf8b",
+      }),
+    }),
+    bat: Object.freeze({
+      speed: 190,
+      maxHealth: 1,
+      radius: 43,
+      contactDamage: 9,
+      knockbackResistance: 1,
+      visual: Object.freeze({
+        bobFrequency: 9,
+        bobAmount: 11,
+        wobbleFrequency: 7,
+        wobbleAmount: 0.08,
+        shadowWidth: 48,
+        healthBarColor: "#c48cff",
+      }),
+    }),
+    crawler: Object.freeze({
+      speed: 150,
+      maxHealth: 4,
+      radius: 34,
+      contactDamage: 11,
+      knockbackResistance: 0.72,
+      visual: Object.freeze({
+        bobFrequency: 6,
+        bobAmount: 3,
+        wobbleFrequency: 5,
+        wobbleAmount: 0.025,
+        shadowWidth: 42,
+        healthBarColor: "#67d7c1",
+        displayScale: 0.9,
+      }),
+    }),
+    brute: Object.freeze({
+      speed: 72,
+      maxHealth: 14,
+      radius: 64,
+      contactDamage: 20,
+      knockbackResistance: 0.38,
+      visual: Object.freeze({
+        bobFrequency: 2.4,
+        bobAmount: 3,
+        wobbleFrequency: 2,
+        wobbleAmount: 0.02,
+        shadowWidth: 72,
+        healthBarColor: "#e89b57",
+        displayScale: 1.08,
+      }),
+    }),
+    elite: Object.freeze({
+      speed: 120,
+      maxHealth: 30,
+      radius: 72,
+      contactDamage: 24,
+      knockbackResistance: 0.28,
+      visual: Object.freeze({
+        bobFrequency: 3.2,
+        bobAmount: 5,
+        wobbleFrequency: 2.6,
+        wobbleAmount: 0.025,
+        shadowWidth: 82,
+        healthBarColor: "#f0c66f",
+        displayScale: 1.26,
+      }),
+    }),
+  }),
+
+  weapon: Object.freeze({
+    projectileRadius: 13,
+    projectilePoolSize: 64,
+    projectileCullPadding: 100,
+    projectileDisplaySize: 48,
+    muzzleOffset: 54,
+    projectileKnockbackForce: 360,
+    bladeKnockbackForce: 210,
+    pulseKnockbackForce: 250,
+    effectPoolSize: 16,
+    pulseEffectDuration: 0.42,
+    lightningEffectDuration: 0.28,
+  }),
+
+  spawn: Object.freeze({
+    padding: 140,
+    hardMaximumEnemies: 160,
+    capRetryDelay: 0.4,
+    intervalJitter: 0.12,
+    healthGrowthPerSecond: 0.0025,
+    speedGrowthPerSecond: 0.0008,
+    endlessSpawnGrowthPerSecond: 0.0009,
+    minimumInterval: 0.16,
+    announcementDuration: 3,
+  }),
+
+  collision: Object.freeze({
+    playerContactPadding: 8,
+    enemySeparationRatio: 0.68,
+  }),
+
+  feedback: Object.freeze({
+    cameraShakeIntensity: 8,
+    cameraShakeDuration: 0.16,
+    enemyHitFlashDuration: 0.12,
+    knockbackDamping: 9,
+    damageNumberPoolSize: 48,
+    damageNumberLifetime: 0.72,
+    damageNumberInitialVelocityY: -100,
+    damageNumberHorizontalDrift: 18,
+    damageNumberGravity: 45,
+    damageNumberFadeDuration: 0.22,
+    damageNumberOffsetY: 54,
+  }),
+
+  rendering: Object.freeze({
+    gridSize: 128,
+    playerHealthBar: Object.freeze({ width: 124, height: 12, offsetY: -112 }),
+    enemyHealthBar: Object.freeze({ width: 92, height: 10, offsetY: -106 }),
+  }),
+});
